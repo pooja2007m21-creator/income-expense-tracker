@@ -1,0 +1,128 @@
+/* ===== 1. Variables (colours for light and dark mode) ===== */
+:root {
+  --primary: #1b2a4e;
+  --income: #178a4c;
+  --expense: #d33f3f;
+  --bg: #f1f3f8;
+  --card: #ffffff;
+  --text: #2d3340;
+  --muted: #6b7385;
+  --border: #d9dde7;
+  --shadow: 0 2px 10px rgba(27, 42, 78, 0.08);
+}
+body.dark {
+  --primary: #7f9cf5;
+  --income: #4cc58a;
+  --expense: #f26d6d;
+  --bg: #12151f;
+  --card: #1c2030;
+  --text: #e6e9f2;
+  --muted: #9aa3b8;
+  --border: #323850;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== 2. Base styles ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+.container { width: min(1100px, 92%); margin: 0 auto; }
+h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+
+/* ===== 3. Header and footer ===== */
+.site-header { background: #1b2a4e; color: #fff; padding: 1.5rem 0; }
+body.dark .site-header { background: #0b0e17; }
+.header-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.site-header h1 { font-size: 1.8rem; }
+.tagline { color: #c5cde3; }
+.site-header .btn-outline { color: #fff; border-color: #fff; }
+.site-header .btn-outline:hover { background: rgba(255, 255, 255, 0.15); }
+.site-footer { text-align: center; color: var(--muted); padding: 2rem 0; font-size: 0.9rem; }
+
+/* ===== 4. Cards and summary ===== */
+.card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 1.5rem; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.summary-card h2 { font-size: 1rem; color: var(--muted); margin-bottom: 0.4rem; }
+.amount { font-size: 1.8rem; font-weight: 700; word-break: break-word; }
+.summary-card.income { border-top: 4px solid var(--income); }
+.summary-card.expense { border-top: 4px solid var(--expense); }
+.summary-card.balance { border-top: 4px solid var(--primary); }
+.income .amount { color: var(--income); }
+.expense .amount { color: var(--expense); }
+.balance .amount.negative { color: var(--expense); }
+
+/* ===== 5. Main layout (form + history) ===== */
+.layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; align-items: start; }
+
+/* ===== 6. Forms ===== */
+.field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+label { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+input, select {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+}
+input:focus, select:focus, .btn:focus-visible, .delete-btn:focus-visible {
+  outline: 3px solid #5b8def;
+  outline-offset: 1px;
+}
+input.invalid, select.invalid { border-color: var(--expense); }
+.error { color: var(--expense); font-size: 0.85rem; min-height: 1.1rem; margin-top: 0.2rem; }
+
+/* ===== 7. Buttons ===== */
+.btn { padding: 0.7rem 1.2rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: transform 0.15s, background 0.15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--primary); color: #fff; width: 100%; }
+body.dark .btn-primary { color: #12151f; }
+.btn-primary:hover { opacity: 0.9; }
+.btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
+.btn-outline:hover { background: rgba(127, 156, 245, 0.15); }
+
+/* ===== 8. Transaction history ===== */
+.history-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.history-top h2 { margin-bottom: 0; }
+.filters { display: flex; gap: 1rem; margin: 1rem 0 0.5rem; }
+.filters .field { flex: 1; margin-bottom: 0; }
+.empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+.transaction-list { list-style: none; }
+.transaction {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.transaction:last-child { border-bottom: none; }
+.t-desc { font-weight: 600; word-break: break-word; }
+.t-meta { color: var(--muted); font-size: 0.85rem; }
+.t-amount { font-weight: 700; }
+.transaction.income .t-amount { color: var(--income); }
+.transaction.expense .t-amount { color: var(--expense); }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 99px; margin-left: 0.4rem; }
+.income .badge { background: rgba(23, 138, 76, 0.15); color: var(--income); }
+.expense .badge { background: rgba(211, 63, 63, 0.15); color: var(--expense); }
+.delete-btn { background: transparent; color: var(--expense); border: 1px solid var(--expense); border-radius: 6px; padding: 0.4rem 0.7rem; cursor: pointer; font-weight: 600; transition: background 0.15s; }
+.delete-btn:hover { background: var(--expense); color: #fff; }
+
+/* ===== 9. Responsive design ===== */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .summary { grid-template-columns: 1fr; }
+  .site-header h1 { font-size: 1.4rem; }
+  .filters { flex-direction: column; gap: 0.5rem; }
+  .transaction { grid-template-columns: 1fr auto; }
+  .delete-btn { grid-column: 1 / -1; padding: 0.65rem; }
+  .btn { min-height: 44px; }
+}
